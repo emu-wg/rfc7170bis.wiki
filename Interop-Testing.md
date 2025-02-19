@@ -11,7 +11,9 @@ For logs, in the table below, the links correspond to:
     * packet capture of the RADIUS traffic from the Authenticator to the Authentication Server
     * RADIUS client secret is `testing123`
 
-## `.pcapng`
+## Notes
+
+### `.pcapng`
 
 To decode the [`.pcapng` (includes the TLS key log)](https://wiki.wireshark.org/TLS#embedding-decryption-secrets-in-a-pcapng-file) correctly with wireshark, it is recommend you use version 4.1.x or 4.2.x as:
  * later than v4.3.0rc1 requires a [hack applied](./Interop-Testing/0001-patch-dissector-not-being-called-since-6b95c52a49a3b.patch)
@@ -20,9 +22,17 @@ To decode the [`.pcapng` (includes the TLS key log)](https://wiki.wireshark.org/
  * version 4.1.0 or later is required to decoding TEAP for you
  * version 3.7.0 or later if you only require the TLS layer is decrypted and are happy to decode by TEAP by hand
 
+### Microsoft Windows
+
+This was done using QEMU with the [WinCI](https://github.com/jimdigriz/winci) project and its [802.1X test bed](https://github.com/jimdigriz/winci/tree/main/examples/dot1x).
+
 ## Results
 
 | Supplicant (Client) | Authenticator | Authentication Server | (Inner) Methods | Result | Notes |
 |-                    |-              |-                      |-                |-       |-      |
-| [Windows 11 (24H2 x64)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/freeradius.txt) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/dump.pcapng) | Supplicant only uses MSK |
-| [Windows 10 (22H2 x64)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/freeradius.txt) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/dump.pcapng) | Supplicant only uses MSK |
+| Windows 11 (24H2 x64) | N/A | N/A | Basic Password Authentication | N/A | Supplicant does not support non-EAP authentication |
+| Windows 10 (22H2 x64) | N/A | N/A | Basic Password Authentication | N/A | Supplicant does not support non-EAP authentication |
+| [Windows 11 (24H2 x64)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/freeradius.txt) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win11/dump.pcapng) | |
+| [Windows 10 (22H2 x64)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/freeradius.txt) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/freeradius/win10/dump.pcapng) | |
+| [Windows 11 (24H2 x64)](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win11/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win11/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win11/freeradius.txt) | `eap-mschapv2[user], tls[machine]` | [Success](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win11/dump.pcapng) | Supplicant only supports MSK for EAP-TLS |
+| [Windows 10 (22H2 x64)](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win10/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win10/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win10/freeradius.txt) | `eap-mschapv2[user], tls[machine]` | [Success](./Interop-Testing/suite/user,machine/eap-mschapv2,tls/freeradius/win10/dump.pcapng) | Supplicant only supports MSK for EAP-TLS |

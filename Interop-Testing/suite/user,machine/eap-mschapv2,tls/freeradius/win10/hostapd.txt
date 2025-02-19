@@ -1,0 +1,13 @@
+winci-dot1x: RADIUS Authentication server 127.0.0.1:1812
+winci-dot1x: interface state UNINITIALIZED->ENABLED
+winci-dot1x: AP-ENABLED 
+winci-dot1x: CTRL-EVENT-EAP-STARTED 52:54:00:12:34:57
+winci-dot1x: CTRL-EVENT-EAP-PROPOSED-METHOD vendor=0 method=1
+winci-dot1x: CTRL-EVENT-EAP-SUCCESS2 52:54:00:12:34:57
+winci-dot1x: AP-STA-CONNECTED 52:54:00:12:34:57
+winci-dot1x: STA 52:54:00:12:34:57 RADIUS: starting accounting session C3B9CF302304F7B7
+winci-dot1x: STA 52:54:00:12:34:57 IEEE 802.1X: authenticated - EAP type: 55 (unknown)
+winci-dot1x: interface state ENABLED->DISABLED
+winci-dot1x: AP-STA-DISCONNECTED 52:54:00:12:34:57
+winci-dot1x: AP-DISABLED 
+winci-dot1x: CTRL-EVENT-TERMINATING 
