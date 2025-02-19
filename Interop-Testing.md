@@ -40,7 +40,7 @@ In summary:
  * Windows does not implement EMSK at all for the inner EAP-TLS methods (confirmed also by Microsoft)
     * as the only(?) supplicant supporting TEAP in *production* it may be possible to resolve the confusion here and remain 'backwards compatible'
     * there are a few server implementations that may get upset if they implemented handling EMSK differently though
- * Windows does not implement Basic Password Authentication
+ * Windows does not implement Basic Password Authentication (confirmed also by Microsoft)
 
 ### Listing
 
