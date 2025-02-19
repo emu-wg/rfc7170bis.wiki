@@ -1,19 +1,20 @@
 # TEAP Interop Testing
 
-For logs, in the table the links correspond to:
+For logs, in the table below, the links correspond to:
 
  * Supplicant (Client): 
-    * for Windows 10 and 11 this is the [ETL capture](https://gist.github.com/jimdigriz/327ef6afa808a1b291d12d68857dec05)
+    * for Windows 10 and 11 this is the [ETL capture file](https://gist.github.com/jimdigriz/327ef6afa808a1b291d12d68857dec05)
  * Authentication Server:
     * for FreeRADIUS this is effectively the output captured from `-X`
  * Result:
-    * the packet capture of the RADIUS traffic from the Authenticator to the Authentication Server
+    * packet capture of the RADIUS traffic from the Authenticator to the Authentication Server
+    * RADIUS client secret is `testing123`
 
 ## `.pcapng`
 
 To decode the [`.pcapng` (includes the TLS key log)](https://wiki.wireshark.org/TLS#embedding-decryption-secrets-in-a-pcapng-file) correctly with wireshark, it is recommend you use version 4.1.x or 4.2.x as:
  * later than v4.3.0rc1 requires a [hack applied](#wireshark-hack)
- * earlier (not inclusive of) version 4.3.0rc1 works
+ * earlier than (though not inclusive of) version 4.3.0rc1 works
     * `6b95c52` prevents dissection (though the TLS layer is decrypted) of the inner methods (also affects EAP-TTLS, PEAP, ...)
  * version 4.1.0 or later is required to decoding TEAP for you
  * version 3.7.0 or later if you only require the TLS layer is decrypted and are happy to decode by TEAP by hand
