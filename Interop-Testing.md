@@ -62,3 +62,23 @@ In summary:
 | [Windows 10 (22H2 x64)](./Interop-Testing/suite/machine,user/tls,tls/freeradius/win10/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/machine,user/tls,tls/freeradius/win10/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/machine,user/tls,tls/freeradius/win10/freeradius.txt) | `tls[machine]`, `tls[user]` | [Unsupported](./Interop-Testing/suite/machine,user/tls,tls/freeradius/win10/dump.pcapng) | Supplicant only supports MSK for EAP-TLS, User authentication fails as [QEMU unable to emulate usable Smartcard](https://github.com/jimdigriz/winci/tree/main/examples/dot1x/tests/teap/machine%2Cuser/tls%2Ctls) (Supplicant popup awaiting suitable user Smartcard credential); Supplicant sends null identity (indicating no credentials available?) |
 | [Windows 11 (24H2 x64)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/freeradius.txt) | `tls[machine]`, `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/dump.pcapng) | Supplicant only supports MSK for EAP-TLS |
 | [Windows 10 (22H2 x64)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/freeradius.txt) | `tls[machine]`, `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/dump.pcapng) | Supplicant only supports MSK for EAP-TLS |
+
+
+## Aruba / HP ClearPass
+
+Discussion with the Aruba team indicates that they are compatible with Windows.
+
+They support:
+
+* EAP-TLS for both inner methods
+* EAP-MSCHAPv2 for both inner MS-CHAPv2
+* Mixed EAP-TLS / EAP-MSCHAPv2
+
+They do not support:
+
+* EAP-TLS only for inner method
+* no Basic-Password
+
+To be determined:
+
+* They check the EMSK Compound-MAC, but they have had no opportunity to test it, as the MSFT client only does the MAC Compound-MAC.  They will double-check against the latest wpa_supplicant code and report back by approximately February 27, 2025
