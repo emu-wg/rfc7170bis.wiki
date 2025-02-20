@@ -41,6 +41,8 @@ In summary:
     * as the only(?) supplicant supporting TEAP in *production* it may be possible to resolve the confusion here and remain 'backwards compatible'
     * there are a few server implementations that may get upset if they implemented handling EMSK differently though
  * Windows does not implement Basic Password Authentication (confirmed also by Microsoft)
+ * Both FreeRADIUS and Windows allow `machine + machine` authentication, duplicating the first authentication run
+    * FreeRADIUS [fixed as of `6709ef6`](https://github.com/FreeRADIUS/freeradius-server/commit/6709ef69f7fdd64432da88ec85c6078f98660a15) to prevent this
 
 ### Listing
 
