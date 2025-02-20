@@ -71,7 +71,7 @@ Discussion with the Aruba team indicates that they are compatible with Windows.
 They support:
 
 * EAP-TLS for both inner methods
-* EAP-MSCHAPv2 for both inner MS-CHAPv2
+* EAP-MSCHAPv2 for both inner methods
 * Mixed EAP-TLS / EAP-MSCHAPv2
 
 They do not support:
