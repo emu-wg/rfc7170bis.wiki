@@ -22,7 +22,7 @@ For logs, in the table below, the links correspond to:
 
 ### `.pcapng`
 
-To decode the [`.pcapng` (includes the TLS key log)](https://wiki.wireshark.org/TLS#embedding-decryption-secrets-in-a-pcapng-file) correctly with wireshark, it is recommend you use version 4.1.x or 4.2.x as:
+To decode the [`.pcapng` (includes the TLS key log)](https://wiki.wireshark.org/TLS#embedding-decryption-secrets-in-a-pcapng-file) correctly with Wireshark, it is recommend you use version 4.1.x or 4.2.x as:
  * later than v4.3.0rc1 requires a [hack applied](./Interop-Testing/0001-patch-dissector-not-being-called-since-6b95c52a49a3b.patch)
  * earlier than (though not inclusive of) version 4.3.0rc1 works
     * [`6b95c52`](https://gitlab.com/wireshark/wireshark/-/commit/6b95c52a49a3b0640838a56cdca009194569bd8e) prevents dissection (though the TLS layer is decrypted) of the inner methods (also affects EAP-TTLS, PEAP, ...)
