@@ -77,7 +77,7 @@ They support:
 They do not support:
 
 * EAP-TLS only for inner method
-* no Basic-Password
+* Basic-Password
 
 To be determined:
 
