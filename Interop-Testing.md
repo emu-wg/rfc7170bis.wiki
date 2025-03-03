@@ -79,6 +79,26 @@ They do not support:
 * EAP-TLS only for inner method
 * Basic-Password
 
-To be determined:
+Result matrix, using recent git clone of hostap, and the temporary flag `teap_compat=freeradius`
 
-* They check the EMSK Compound-MAC, but they have had no opportunity to test it, as the MSFT client only does the MAC Compound-MAC.  They will double-check against the latest wpa_supplicant code and report back by approximately February 27, 2025
+| Method-1   | Method-2     | flag                | Results
+|-           |-             |-                    |--
+EAP-MSCHAPv2 | EAP-MSCHAPv2 | Enabled freeradius  | ACCEPT
+EAP-MSCHAPv2 | EAP-MSCHAPv2 | Disabled freeradius | ACCEPT
+EAP-MSCHAPv2 | EAP-TLS      | Enabled freeradius  | Reject
+EAP-MSCHAPv2 | EAP-TLS      | Disabled freeradius | Reject
+EAP-TLS      | EAP-MSCHAPv2 | Enabled freeradius  | ACCEPT
+EAP-TLS      | EAP-MSCHAPv2 | Disabled freeradius | ACCEPT
+EAP-TLS      | EAP-TLS      | Enabled freeradius  | Reject
+EAP-TLS      | EAP-TLS      | Disabled freeradius | Reject
+
+## Conclusions
+
+It looks like all implementations are compatible when only the MSK Compound MAC is used.
+
+It looks like all implementations are compatible when the inner method is only EAP-TLS.  The EMSK Compound MAC calculations are clear, and can be done without any ambiguity.
+
+It looks like all of the implementations are compatible when the inner methods are EAP-TLS, followed by EAP-MSCHAPv2.  again, there is no ambiguity in the calculations of the EMSK Compound MAC.  The second inner method is MSK only, and therefore doesn't use the EMSK Compound MAC.
+
+However, once the second method is EAP-TLS, the EMSK Compound MAC calculation depends on the earlier data, where therefore is subject to ambiguity.  It looks like everyone did something different.
+
