@@ -16,11 +16,29 @@ For logs, in the table below, the links correspond to:
  * grab packet captures of Windows refusing to do Basic Password Authentication
  * add `hostapd` as 'Authentication Server'
  * add `eapol_test` (pretending to be `wpa_supplicant`) as 'Supplicant (Client)'
- * add Cisco ISE as 'Authentication Server'
 
-## Notes
+## Conclusions
 
-### `.pcapng`
+ * Windows does not implement EMSK at all for the inner EAP-TLS methods (confirmed also by Microsoft)
+    * as the only(?) supplicant supporting TEAP in *production* it may be possible to resolve the confusion here and remain 'backwards compatible'
+    * there are a few server implementations that may get upset if they implemented handling EMSK differently though
+ * Windows does not implement Basic Password Authentication (confirmed also by Microsoft)
+ * Both FreeRADIUS and Windows allow `machine + machine` authentication, duplicating the first authentication run
+    * FreeRADIUS [fixed as of `6709ef6`](https://github.com/FreeRADIUS/freeradius-server/commit/6709ef69f7fdd64432da88ec85c6078f98660a15) to prevent this
+
+### MSK and EMSK
+
+It looks like all implementations are compatible when only the MSK Compound MAC is used.
+
+It looks like all implementations are compatible when the inner method is only EAP-TLS.  The EMSK Compound MAC calculations are clear, and can be done without any ambiguity.
+
+It looks like all of the implementations are compatible when the inner methods are EAP-TLS, followed by EAP-MSCHAPv2.  Again, there is no ambiguity in the calculations of the EMSK Compound MAC.  The second inner method is MSK only, and therefore doesn't use the EMSK Compound MAC.
+
+However, once the second method is EAP-TLS, the EMSK Compound MAC calculation depends on the earlier data, where therefore is subject to ambiguity.  It looks like everyone did something different.
+
+## Results
+
+#### `.pcapng` Notes
 
 To decode the [`.pcapng` (includes the TLS key log)](https://wiki.wireshark.org/TLS#embedding-decryption-secrets-in-a-pcapng-file) correctly with Wireshark, it is recommend you use version 4.1.x or 4.2.x as:
  * later than v4.3.0rc1 requires a [hack applied](./Interop-Testing/0001-patch-dissector-not-being-called-since-6b95c52a49a3b.patch)
@@ -31,20 +49,7 @@ To decode the [`.pcapng` (includes the TLS key log)](https://wiki.wireshark.org/
 
 ### Microsoft Windows
 
-This was done using QEMU with the [WinCI](https://github.com/jimdigriz/winci) project and its [802.1X test bed](https://github.com/jimdigriz/winci/tree/main/examples/dot1x).
-
-## Results
-
-In summary:
-
- * Windows does not implement EMSK at all for the inner EAP-TLS methods (confirmed also by Microsoft)
-    * as the only(?) supplicant supporting TEAP in *production* it may be possible to resolve the confusion here and remain 'backwards compatible'
-    * there are a few server implementations that may get upset if they implemented handling EMSK differently though
- * Windows does not implement Basic Password Authentication (confirmed also by Microsoft)
- * Both FreeRADIUS and Windows allow `machine + machine` authentication, duplicating the first authentication run
-    * FreeRADIUS [fixed as of `6709ef6`](https://github.com/FreeRADIUS/freeradius-server/commit/6709ef69f7fdd64432da88ec85c6078f98660a15) to prevent this
-
-### Listing
+Testing was done using QEMU with the [WinCI](https://github.com/jimdigriz/winci) project and its [802.1X test bed](https://github.com/jimdigriz/winci/tree/main/examples/dot1x).
 
 | Supplicant (Client) | Authenticator | Authentication Server | (Inner) Methods | Result | Notes |
 |-                    |-              |-                      |-                |-       |-      |
@@ -63,8 +68,7 @@ In summary:
 | [Windows 11 (24H2 x64)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/freeradius.txt) | `tls[machine]`, `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win11/dump.pcapng) | Supplicant only supports MSK for EAP-TLS |
 | [Windows 10 (22H2 x64)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/windows.zip) | [hostapd (`25876e9`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/hostapd.txt) | [FreeRADIUS (3.2.x:`93a87d4`)](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/freeradius.txt) | `tls[machine]`, `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/machine,user/tls,eap-mschapv2/freeradius/win10/dump.pcapng) | Supplicant only supports MSK for EAP-TLS |
 
-
-## Aruba / HP ClearPass
+### Aruba / HP ClearPass
 
 Discussion with the Aruba team indicates that they are compatible with Windows.
 
@@ -92,13 +96,11 @@ EAP-TLS      | EAP-MSCHAPv2 | Disabled freeradius | ACCEPT
 EAP-TLS      | EAP-TLS      | Enabled freeradius  | Reject
 EAP-TLS      | EAP-TLS      | Disabled freeradius | Reject
 
-## Conclusions
+### Cisco ISE
 
-It looks like all implementations are compatible when only the MSK Compound MAC is used.
+Version 3.4.0.608 (released 2024-12-18) was used during testing.
 
-It looks like all implementations are compatible when the inner method is only EAP-TLS.  The EMSK Compound MAC calculations are clear, and can be done without any ambiguity.
-
-It looks like all of the implementations are compatible when the inner methods are EAP-TLS, followed by EAP-MSCHAPv2.  again, there is no ambiguity in the calculations of the EMSK Compound MAC.  The second inner method is MSK only, and therefore doesn't use the EMSK Compound MAC.
-
-However, once the second method is EAP-TLS, the EMSK Compound MAC calculation depends on the earlier data, where therefore is subject to ambiguity.  It looks like everyone did something different.
-
+| Authenticator |- `teap_compat` | Authentication Server | (Inner) Methods | Result | Notes |
+|-              |-               |-                      |-                |-       |-      |
+| [`eapol_test` (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/eapol_test.txt) ([conf](https://github.com/FreeRADIUS/freeradius-server/blob/93a87d4/src/tests/eap-teap-mschap.conf)) | Default | Cisco ISE (v3.4.0.608) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/dump.pcapng) | |
+| [`eapol_test` (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/eapol_test-freeradius.txt) ([conf](https://github.com/FreeRADIUS/freeradius-server/blob/93a87d4/src/tests/eap-teap-mschap.conf)) | `freeradius` | Cisco ISE (v3.4.0.608) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/dump-freeradius.pcapng) | |
