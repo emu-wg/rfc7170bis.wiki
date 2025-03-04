@@ -100,7 +100,7 @@ EAP-TLS      | EAP-TLS      | Disabled freeradius | Reject
 
 Version 3.4.0.608 (released 2024-12-18) was used during testing.
 
-| Authenticator |- `teap_compat` | Authentication Server | (Inner) Methods | Result | Notes |
-|-              |-               |-                      |-                |-       |-      |
+| Authenticator | `teap_compat` | Authentication Server | (Inner) Methods | Result | Notes |
+|-              |-              |-                      |-                |-       |-      |
 | [`eapol_test` (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/eapol_test.txt) ([conf](https://github.com/FreeRADIUS/freeradius-server/blob/93a87d4/src/tests/eap-teap-mschap.conf)) | Default | Cisco ISE (v3.4.0.608) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/dump.pcapng) | |
 | [`eapol_test` (`25876e9`)](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/eapol_test-freeradius.txt) ([conf](https://github.com/FreeRADIUS/freeradius-server/blob/93a87d4/src/tests/eap-teap-mschap.conf)) | `freeradius` | Cisco ISE (v3.4.0.608) | `eap-mschapv2[user]` | [Success](./Interop-Testing/suite/user/eap-mschapv2/ciscoise/hostap/dump-freeradius.pcapng) | |
