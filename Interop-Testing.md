@@ -115,5 +115,5 @@ Version 3.4.0.608 (released 2024-12-18) was used during testing.
 
 #### Observations
 
- * When chaining is enabled, Cisco ISE sends `Identity-Type-TLV`
+ * When [chaining is enabled](https://www.cisco.com/c/en/us/support/docs/security/identity-services-engine/216510-eap-chaining-with-teap.html), Cisco ISE sends `Identity-Type-TLV`
  * Does send a PAC-TLV (when EAP-FAST+PAC is enabled, no explict option for TEAP)
