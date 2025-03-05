@@ -1,0 +1,93 @@
+Steps
+ 	Step ID	Description	Latency (ms)
+ 	11001	Received RADIUS Access-Request
+ 	11017	RADIUS created a new session	0
+ 	11117	Generated a new session ID	0
+ 	15049	Evaluating Policy Group	1
+ 	15008	Evaluating Service Selection Policy	0
+ 	11507	Extracted EAP-Response/Identity	2
+ 	12500	Prepared EAP-Request proposing EAP-TLS with challenge	1
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	1
+ 	11018	RADIUS is re-using an existing session	0
+ 	12757	Extracted EAP-Response/NAK requesting to use TEAP instead	0
+ 	12756	Prepared EAP-Request proposing TEAP with challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	6
+ 	11018	RADIUS is re-using an existing session	0
+ 	12758	Extracted EAP-Response containing TEAP challenge-response and accepting TEAP as negotiated	1
+ 	61025	Open secure connection with TLS peer	0
+ 	12800	Extracted first TLS record; TLS handshake started	0
+ 	12805	Extracted TLS ClientHello message	1
+ 	12806	Prepared TLS ServerHello message	0
+ 	12807	Prepared TLS Certificate message	0
+ 	12808	Prepared TLS ServerKeyExchange message	8
+ 	12809	Prepared TLS CertificateRequest message	0
+ 	12810	Prepared TLS ServerDone message	0
+ 	11596	Prepared EAP-Request with another TEAP challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	1
+ 	11018	RADIUS is re-using an existing session	0
+ 	11595	Extracted EAP-Response containing TEAP challenge-response	1
+ 	11596	Prepared EAP-Request with another TEAP challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	1
+ 	11018	RADIUS is re-using an existing session	0
+ 	11595	Extracted EAP-Response containing TEAP challenge-response	0
+ 	11596	Prepared EAP-Request with another TEAP challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	6
+ 	11018	RADIUS is re-using an existing session	0
+ 	11595	Extracted EAP-Response containing TEAP challenge-response	0
+ 	11596	Prepared EAP-Request with another TEAP challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	1
+ 	11018	RADIUS is re-using an existing session	0
+ 	11595	Extracted EAP-Response containing TEAP challenge-response	0
+ 	11596	Prepared EAP-Request with another TEAP challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	1
+ 	11018	RADIUS is re-using an existing session	0
+ 	11595	Extracted EAP-Response containing TEAP challenge-response	0
+ 	12810	Prepared TLS ServerDone message	0
+ 	12571	ISE will continue to CRL verification if it is configured for specific CA - certificate for user@example.org	1
+ 	12811	Extracted TLS Certificate message containing client certificate	0
+ 	12812	Extracted TLS ClientKeyExchange message	4
+ 	12813	Extracted TLS CertificateVerify message	1
+ 	12803	Extracted TLS ChangeCipherSpec message	0
+ 	12804	Extracted TLS Finished message	0
+ 	12801	Prepared TLS ChangeCipherSpec message	0
+ 	12802	Prepared TLS Finished message	0
+ 	12816	TLS handshake succeeded	0
+ 	11560	Client certificate was received during tunnel establishment	0
+ 	11620	TEAP full handshake finished successfully	0
+ 	11596	Prepared EAP-Request with another TEAP challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	1
+ 	11018	RADIUS is re-using an existing session	0
+ 	11595	Extracted EAP-Response containing TEAP challenge-response	0
+ 	11557	Using client certificate for authentication	0
+ 	15041	Evaluating Identity Policy	1
+ 	15048	Queried PIP - Normalised Radius.RadiusFlowType	1
+ 	22072	Selected identity source sequence - For_Teap	2
+ 	22070	Identity name is taken from certificate attribute	1
+ 	22037	Authentication Passed	0
+ 	11563	TEAP inner method skipped	0
+ 	33514	Sent TEAP Result TLV indicating success	0
+ 	11596	Prepared EAP-Request with another TEAP challenge	0
+ 	11006	Returned RADIUS Access-Challenge	0
+ 	11001	Received RADIUS Access-Request	1
+ 	11018	RADIUS is re-using an existing session	0
+ 	11595	Extracted EAP-Response containing TEAP challenge-response	0
+ 	11597	TEAP authentication phase finished successfully	0
+ 	61026	Shutdown secure connection with TLS peer	0
+ 	11503	Prepared EAP-Success	1
+ 	24715	ISE has not confirmed locally previous successful machine authentication for user in Active Directory	0
+ 	15036	Evaluating Authorization Policy	0
+ 	24209	Looking up Endpoint in Internal Endpoints IDStore - user@example.org	35
+ 	24211	Found Endpoint in Internal Endpoints IDStore	3
+ 	15048	Queried PIP - CERTIFICATE.Issuer - Common Name	4
+ 	15016	Selected Authorization Profile - PermitAccess	4
+ 	22081	Max sessions policy passed	0
+ 	22080	New accounting session created in Session cache	0
+ 	11002	Returned RADIUS Access-Accept	1
